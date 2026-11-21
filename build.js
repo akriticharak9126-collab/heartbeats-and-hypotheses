@@ -551,23 +551,42 @@ for (let index = 0; index < articles.length; index++) {
   );
 }
 
+
 // =====================================
 // GENERATE XML SITEMAP
 // =====================================
 
-const sitemapUrls = [
-  `${siteUrl}/`,
-  ...articles.map(article =>
-    `${siteUrl}/articles/${encodeURIComponent(article.slug)}/`
-  )
+function getLastModified(date) {
+  if (!date) return "";
+
+  const parsed = new Date(date);
+
+  if (isNaN(parsed.getTime())) return "";
+
+  return `<lastmod>${parsed.toISOString().split("T")[0]}</lastmod>`;
+}
+
+const sitemapEntries = [
+  {
+    url: `${siteUrl}/`,
+    lastmod: ""
+  },
+
+  ...articles.map(article => ({
+    url: `${siteUrl}/articles/${encodeURIComponent(article.slug)}/`,
+    lastmod: getLastModified(article.date)
+  }))
 ];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-${sitemapUrls.map(url =>
-  `<url><loc>${escapeXML(url)}</loc></url>`
-).join("\n")}
+${sitemapEntries.map(entry => `
+  <url>
+    <loc>${escapeXML(entry.url)}</loc>
+    ${entry.lastmod}
+  </url>
+`).join("\n")}
 
 </urlset>`;
 
@@ -578,6 +597,8 @@ fs.writeFileSync(
 );
 
 console.log("Sitemap generated successfully!");
+console.log(`Included ${sitemapEntries.length} URL(s).`);
+
 
 // =====================================
 // GENERATE RSS FEED
