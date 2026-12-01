@@ -3735,3 +3735,202 @@ textarea:focus-visible {
   }
 }
 
+/* =========================================================
+   04. THE THREE WORLDS — ASYMMETRICAL EDITORIAL GRID
+   ========================================================= */
+
+.hh-worlds-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: repeat(2, minmax(280px, 1fr));
+  gap: 1.2rem;
+  padding: 1rem 9% 7rem;
+  background: #f7f3ec;
+}
+
+.hh-world {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px;
+  padding: 1.5rem;
+  overflow: hidden;
+  text-decoration: none;
+  color: #302c29;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hh-world:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 35px rgba(48, 44, 41, 0.09);
+}
+
+.hh-heartbeats {
+  grid-row: span 2;
+  min-height: 630px;
+  background: #ead1c9;
+}
+
+.hh-hypotheses {
+  background: #ded8eb;
+}
+
+.hh-elsewhere {
+  background: #d4dfe0;
+}
+
+.hh-world__top,
+.hh-world__bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.hh-world__top {
+  display: flex;
+  justify-content: space-between;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.13em;
+  opacity: 0.7;
+}
+
+.hh-world__art {
+  position: absolute;
+  inset: 15% 0 25%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hh-heart {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(10rem, 22vw, 20rem);
+  line-height: 1;
+  color: #a75e59;
+  opacity: 0.65;
+  transform: rotate(-12deg);
+}
+
+.hh-heartbeats__scribble {
+  position: absolute;
+  right: 13%;
+  bottom: 12%;
+  font-family: "Caveat", cursive;
+  font-size: 2.3rem;
+  color: #874f4b;
+  transform: rotate(-9deg);
+}
+
+.hh-orbit {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(93, 75, 125, 0.5);
+  border-radius: 50%;
+}
+
+.hh-orbit--one {
+  transform: scaleX(0.55) rotate(35deg);
+}
+
+.hh-orbit--two {
+  transform: scaleX(0.55) rotate(-35deg);
+}
+
+.hh-science-symbol {
+  font-family: "Playfair Display", serif;
+  font-size: 5rem;
+  color: #76618e;
+}
+
+.hh-elsewhere__moon {
+  font-size: 7rem;
+  color: #6d8790;
+  transform: rotate(-20deg);
+}
+
+.hh-elsewhere__star {
+  position: absolute;
+  margin: -5rem 0 0 7rem;
+  font-size: 2rem;
+  color: #829b9d;
+}
+
+.hh-elsewhere__line {
+  position: absolute;
+  width: 170px;
+  height: 1px;
+  background: rgba(80, 111, 119, 0.4);
+  transform: rotate(-25deg);
+}
+
+.hh-world__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.hh-world__bottom p:first-child {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.57rem;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+
+.hh-world__bottom h2 {
+  margin: 0.5rem 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.hh-heartbeats h2 span { color: #a75e59; }
+.hh-hypotheses h2 span { color: #76618e; }
+.hh-elsewhere h2 span { color: #6d8790; }
+
+.hh-world__description {
+  max-width: 330px;
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  opacity: 0.8;
+}
+
+.hh-world__arrow {
+  font-size: 1.6rem;
+  transition: transform 0.3s ease;
+}
+
+.hh-world:hover .hh-world__arrow {
+  transform: translate(4px, -4px);
+}
+
+@media (max-width: 700px) {
+  .hh-worlds-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    padding: 1rem 7% 4rem;
+    gap: 1rem;
+  }
+
+  .hh-world,
+  .hh-heartbeats {
+    grid-row: auto;
+    min-height: 420px;
+  }
+
+  .hh-hypotheses,
+  .hh-elsewhere {
+    min-height: 340px;
+  }
+
+  .hh-world__bottom h2 {
+    font-size: 3rem;
+  }
+}
+
