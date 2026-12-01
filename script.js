@@ -1,105 +1,239 @@
-/* HEARTBEATS & HYPOTHESES — INTERACTIVE FEATURES */
-console.log("Welcome to Heartbeats & Hypotheses!");
 
-const yearElement = document.querySelector("#current-year");
-if (yearElement) yearElement.textContent = new Date().getFullYear();
+/* =========================================================
+   HEARTBEATS & HYPOTHESES
+   Interactive features
+   ========================================================= */
 
-// Reading progress indicator
-const progressBar = document.createElement("div");
-progressBar.setAttribute("aria-hidden", "true");
+document.addEventListener("DOMContentLoaded", () => {
 
-Object.assign(progressBar.style, {
-  position: "fixed",
-  top: "0",
-  left: "0",
-  height: "3px",
-  width: "0%",
-  background: "#ef806f",
-  zIndex: "9999",
-  transition: "width 0.1s linear",
-  pointerEvents: "none"
-});
+  console.log("Welcome to Heartbeats & Hypotheses!");
 
-document.body.appendChild(progressBar);
+  /* -------------------------------------------------------
+     01. CURRENT YEAR
+  ------------------------------------------------------- */
 
-function updateReadingProgress() {
-  const scrollable =
-    document.documentElement.scrollHeight - window.innerHeight;
+  const yearElement = document.querySelector("#current-year");
 
-  const progress = scrollable > 0
-    ? (window.scrollY / scrollable) * 100
-    : 0;
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
 
-  progressBar.style.width = progress + "%";
-}
 
-window.addEventListener("scroll", updateReadingProgress, { passive: true });
-window.addEventListener("resize", updateReadingProgress);
-updateReadingProgress();
+  /* -------------------------------------------------------
+     02. READING PROGRESS INDICATOR
+  ------------------------------------------------------- */
 
-// Smooth navigation
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener("click", event => {
-    const href = link.getAttribute("href");
-    if (!href || href === "#") return;
+  const progressBar = document.createElement("div");
 
-    const target = document.querySelector(href);
+  progressBar.setAttribute("aria-hidden", "true");
+  progressBar.className = "reading-progress";
 
-    if (target) {
-      event.preventDefault();
-      target.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }
+  Object.assign(progressBar.style, {
+    position: "fixed",
+    top: "0",
+    left: "0",
+    height: "3px",
+    width: "0%",
+    background: "#ef806f",
+    zIndex: "9999",
+    transition: "width 0.1s linear",
+    pointerEvents: "none"
   });
-});
 
-// Newsletter subscription
-const newsletterForm = document.querySelector("#newsletter-form");
-const newsletterMessage = document.querySelector("#newsletter-message");
+  document.body.appendChild(progressBar);
 
-if (newsletterForm) {
-  newsletterForm.addEventListener("submit", async event => {
-    event.preventDefault();
+  let ticking = false;
 
-    const emailInput = document.querySelector("#subscriber-email");
-    const button = newsletterForm.querySelector('button[type="submit"]');
-    const email = emailInput ? emailInput.value.trim() : "";
+  function updateReadingProgress() {
+    if (ticking) return;
 
-    if (!button || !newsletterMessage || !email) return;
+    ticking = true;
 
-    button.disabled = true;
-    button.textContent = "Please wait...";
-    newsletterMessage.textContent = "Adding your subscription...";
+    requestAnimationFrame(() => {
 
-    try {
-      const response = await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email })
-      });
+      const documentHeight =
+        document.documentElement.scrollHeight;
 
-      const result = await response.json();
+      const windowHeight = window.innerHeight;
 
-      if (!response.ok) {
-        throw new Error(result.error || "Subscription failed.");
+      const scrollable = documentHeight - windowHeight;
+
+      const scrollPosition =
+        window.scrollY || window.pageYOffset;
+
+      const progress = scrollable > 0
+        ? Math.min(100, Math.max(0,
+            (scrollPosition / scrollable) * 100
+          ))
+        : 0;
+
+      progressBar.style.width = `${progress}%`;
+
+      ticking = false;
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    updateReadingProgress,
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "resize",
+    updateReadingProgress,
+    { passive: true }
+  );
+
+  updateReadingProgress();
+
+
+  /* -------------------------------------------------------
+     03. SMOOTH NAVIGATION
+  ------------------------------------------------------- */
+
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", event => {
+
+      const href = link.getAttribute("href");
+
+      if (!href || href === "#") return;
+
+      let target;
+
+      try {
+        target = document.querySelector(href);
+      } catch {
+        return;
       }
 
-      newsletterMessage.textContent =
-        result.message || "You're on the list. Thank you!";
+      if (!target) return;
 
-      newsletterForm.reset();
+      event.preventDefault();
 
-    } catch (error) {
-      newsletterMessage.textContent =
-        error.message || "Something went wrong. Please try again.";
+      target.scrollIntoView({
+        behavior: prefersReducedMotion.matches
+          ? "auto"
+          : "smooth",
+        block: "start"
+      });
 
-    } finally {
-      button.disabled = false;
-      button.textContent = "Count me in ↗";
-    }
+    });
+
   });
-}
 
-console.log("Your journal is ready to explore.");
+
+  /* -------------------------------------------------------
+     04. NEWSLETTER SUBSCRIPTION
+  ------------------------------------------------------- */
+
+  const newsletterForm =
+    document.querySelector("#newsletter-form");
+
+  const newsletterMessage =
+    document.querySelector("#newsletter-message");
+
+  if (newsletterForm) {
+
+    if (newsletterMessage) {
+      newsletterMessage.setAttribute("role", "status");
+      newsletterMessage.setAttribute("aria-live", "polite");
+    }
+
+    newsletterForm.addEventListener(
+      "submit",
+      async event => {
+
+        event.preventDefault();
+
+        const emailInput =
+          document.querySelector("#subscriber-email");
+
+        const button = newsletterForm.querySelector(
+          'button[type="submit"]'
+        );
+
+        const email = emailInput
+          ? emailInput.value.trim()
+          : "";
+
+        if (!button || !newsletterMessage || !email) {
+          return;
+        }
+
+        if (!emailInput.checkValidity()) {
+          emailInput.reportValidity();
+          return;
+        }
+
+        const originalButtonText = button.textContent;
+
+        button.disabled = true;
+        button.textContent = "Please wait...";
+
+        newsletterMessage.textContent =
+          "Adding your subscription...";
+
+        try {
+
+          const response = await fetch("/api/subscribe", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email })
+          });
+
+          let result;
+
+          try {
+            result = await response.json();
+          } catch {
+            throw new Error(
+              "We couldn't process that response. Please try again."
+            );
+          }
+
+          if (!response.ok) {
+            throw new Error(
+              result.error || "Subscription failed. Please try again."
+            );
+          }
+
+          newsletterMessage.textContent =
+            result.message ||
+            "You're on the list. Thank you for being here!";
+
+          newsletterForm.reset();
+
+        } catch (error) {
+
+          newsletterMessage.textContent =
+            error.message ||
+            "Something went wrong. Please try again.";
+
+        } finally {
+
+          button.disabled = false;
+          button.textContent = originalButtonText;
+
+        }
+
+      }
+    );
+
+  }
+
+
+  /* -------------------------------------------------------
+     05. FINAL INITIALIZATION
+  ------------------------------------------------------- */
+
+  console.log("Your journal is ready to explore.");
+
+});
