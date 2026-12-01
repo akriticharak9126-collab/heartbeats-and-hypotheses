@@ -2743,3 +2743,667 @@ textarea:focus-visible {
   margin-left: 2px;
 }
 
+/* =========================================================
+   H&H — EDITORIAL DESIGN UPGRADE
+   A more distinctive, polished magazine experience.
+   Append after the existing stylesheet.
+   ========================================================= */
+
+/* 01. GLOBAL REFINEMENT */
+
+:root {
+  --paper: #f5f0e8;
+  --paper-soft: #fcfaf6;
+  --paper-deep: #eae1d6;
+  --ink: #292624;
+  --muted: #81766d;
+  --line: #ded4c8;
+
+  --burgundy: #803e4b;
+  --burgundy-dark: #5d2b37;
+  --coral: #c87969;
+  --lilac: #9882ae;
+  --blue: #557e89;
+  --sage: #788d75;
+
+  --shadow-soft: 0 15px 45px rgba(48, 37, 29, .09);
+  --shadow-hover: 0 22px 55px rgba(48, 37, 29, .15);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  backface-visibility: hidden;
+}
+
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 02. HEADER — EDITORIAL MASTHEAD */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(247, 243, 236, .94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 3px 18px rgba(48, 37, 29, .025);
+}
+
+.brand-mark {
+  font-size: 35px;
+  letter-spacing: -2.5px;
+}
+
+.brand-subtitle {
+  letter-spacing: 2px;
+}
+
+.site-header nav a {
+  position: relative;
+  padding: 7px 0;
+}
+
+.site-header nav a:not(.nav-studio)::after {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 1px;
+  background: var(--burgundy);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms ease;
+}
+
+.site-header nav a:not(.nav-studio):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.site-header nav .nav-studio {
+  padding: 8px 16px;
+  border-color: #c9b6a9;
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.site-header nav .nav-studio:hover {
+  background: var(--burgundy);
+  color: white;
+}
+
+/* 03. HERO — MORE VISUAL DRAMA */
+
+.hero {
+  padding-top: 27px;
+}
+
+.hero-kicker {
+  letter-spacing: 1.8px;
+}
+
+.hero-grid {
+  min-height: 610px;
+  padding-top: 65px;
+  padding-bottom: 70px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(52px, 6.5vw, 88px);
+  line-height: 1.06;
+  letter-spacing: -3.8px;
+}
+
+.hero-copy h1 em {
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-decoration-color: rgba(128, 62, 75, .2);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 9px;
+}
+
+.hero-deck {
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.hero-cta {
+  padding: 15px 21px;
+  box-shadow: 0 7px 18px rgba(93, 43, 55, .13);
+}
+
+.hero-art {
+  height: 490px;
+}
+
+.hero-image-main {
+  top: 30px;
+  height: 400px;
+  border: 9px solid #fffaf3;
+  box-shadow: 0 20px 55px rgba(48, 37, 29, .13);
+}
+
+.hero-image-books,
+.hero-image-flowers {
+  border-width: 7px;
+  box-shadow: 0 12px 30px rgba(48, 37, 29, .14);
+}
+
+.hero-stamp {
+  width: 91px;
+  height: 91px;
+  border: 1px solid rgba(128, 62, 75, .6);
+  box-shadow: 0 7px 20px rgba(48, 37, 29, .07);
+}
+
+.hero-art-note {
+  font-size: 28px;
+}
+
+.hero-footer {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+/* 04. WELCOME NOTE — SIGNATURE DETAIL */
+
+.welcome-note {
+  margin-top: 35px;
+  margin-bottom: 105px;
+  padding: 43px 55px;
+  background:
+    radial-gradient(circle at 95% 10%, rgba(255,255,255,.55), transparent 27%),
+    #f0e7dc;
+}
+
+.welcome-content p {
+  font-size: clamp(22px, 2.5vw, 30px);
+}
+
+.welcome-decoration {
+  opacity: .7;
+}
+
+/* 05. WORLD INTRODUCTION */
+
+.worlds-intro {
+  padding-bottom: 80px;
+}
+
+.worlds-intro h2 {
+  font-size: clamp(45px, 5.5vw, 68px);
+}
+
+.worlds-intro > p:last-child {
+  font-size: 13px;
+}
+
+/* 06. THREE WORLDS — DISTINCT IDENTITIES */
+
+.world-section {
+  padding-top: 75px;
+  padding-bottom: 70px;
+}
+
+.world-coral {
+  background:
+    radial-gradient(ellipse at 90% 5%, rgba(255,255,255,.4), transparent 30%),
+    #f0e0d8;
+}
+
+.world-lilac {
+  background:
+    radial-gradient(ellipse at 10% 90%, rgba(255,255,255,.4), transparent 35%),
+    #eae3ed;
+}
+
+.world-blue {
+  background:
+    radial-gradient(ellipse at 90% 5%, rgba(255,255,255,.45), transparent 32%),
+    #e0eae7;
+}
+
+.world-heading {
+  padding-top: 50px;
+  padding-bottom: 40px;
+}
+
+.world-heading h2 {
+  font-size: clamp(53px, 6.3vw, 82px);
+  letter-spacing: -2.8px;
+}
+
+.world-description {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.world-photo {
+  outline: 1px solid rgba(255,255,255,.4);
+  outline-offset: -5px;
+}
+
+.world-photo img {
+  filter: saturate(.88);
+}
+
+.world-photo:hover img {
+  filter: saturate(1.05);
+}
+
+.world-middle {
+  padding-right: 5px;
+  padding-left: 5px;
+}
+
+.handwritten-note {
+  font-size: 32px;
+}
+
+.world-middle p {
+  font-size: 12px;
+  line-height: 2;
+}
+
+.world-tags span {
+  background: rgba(255,255,255,.23);
+  transition: background 220ms ease, transform 220ms ease;
+}
+
+.world-tags span:hover {
+  background: rgba(255,255,255,.65);
+  transform: translateY(-2px);
+}
+
+/* 07. JOURNAL ARCHIVE */
+
+.journal-section {
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.journal-heading {
+  padding-top: 55px;
+  padding-bottom: 30px;
+}
+
+.journal-heading h2 {
+  font-size: clamp(44px, 5.5vw, 68px);
+}
+
+.archive-note {
+  background: #eee5db;
+}
+
+#article-list,
+.world-article-grid {
+  gap: 28px;
+}
+
+/* Article cards */
+
+#article-list .journal-card,
+.world-article-card {
+  border: 1px solid #e5dbd0;
+  border-radius: 4px;
+  background: #fffdf9;
+}
+
+.journal-card-image-link {
+  position: relative;
+}
+
+.journal-card-image-link img {
+  transition: transform 700ms cubic-bezier(.2,.7,.2,1);
+}
+
+.journal-card-content {
+  padding: 22px 21px 19px;
+}
+
+.journal-card-category {
+  letter-spacing: 1.4px;
+}
+
+.journal-card-content h3 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.journal-card-content > p {
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.journal-card-bottom {
+  padding-top: 16px;
+}
+
+/* 08. THOUGHT SECTION */
+
+.thought-section {
+  position: relative;
+  padding: 95px 25px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.5), transparent 65%),
+    #eee5db;
+}
+
+.thought-section blockquote {
+  max-width: 850px;
+  font-size: clamp(28px, 4vw, 46px);
+  letter-spacing: -.7px;
+}
+
+.thought-decoration {
+  font-size: 30px;
+}
+
+/* 09. ABOUT — MORE PERSONAL, LESS TEMPLATE-LIKE */
+
+.about-section {
+  padding-top: 115px;
+  padding-bottom: 115px;
+}
+
+.about-visual {
+  transform: rotate(-1deg);
+}
+
+.about-visual img {
+  border: 10px solid #fffaf3;
+  box-shadow: 0 20px 50px rgba(48, 37, 29, .12);
+}
+
+.about-sticker {
+  width: 108px;
+  height: 108px;
+  box-shadow: 0 8px 25px rgba(48, 37, 29, .08);
+}
+
+.about-content h2 {
+  font-size: clamp(42px, 4.8vw, 61px);
+  line-height: 1.15;
+}
+
+.about-content h3 {
+  font-size: 27px;
+}
+
+.about-content > p:not(.eyebrow):not(.about-signoff) {
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* 10. NEWSLETTER */
+
+.newsletter-section {
+  padding-top: 100px;
+  padding-bottom: 105px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.45), transparent 60%),
+    #eee2dc;
+}
+
+.newsletter-section h2 {
+  font-size: clamp(43px, 5.5vw, 67px);
+}
+
+.newsletter-copy {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.newsletter-input {
+  box-shadow: 0 8px 25px rgba(48, 37, 29, .05);
+}
+
+.newsletter-input input:focus {
+  box-shadow: inset 0 0 0 1px var(--burgundy);
+}
+
+.newsletter-input button {
+  transition: background 220ms ease, letter-spacing 220ms ease;
+}
+
+.newsletter-input button:hover {
+  letter-spacing: .4px;
+}
+
+/* 11. FOOTER */
+
+.site-footer {
+  padding-top: 55px;
+  background: #302f2b;
+}
+
+.footer-brand {
+  font-size: 47px;
+}
+
+.footer-links a {
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.footer-links a:hover {
+  transform: translateY(-2px);
+}
+
+/* 12. ARTICLE PAGES */
+
+.article-container {
+  padding-top: 45px;
+}
+
+.article-heading h1 {
+  font-size: clamp(43px, 6.5vw, 72px);
+  line-height: 1.12;
+}
+
+.article-cover img {
+  box-shadow: var(--shadow-soft);
+}
+
+.article-body {
+  font-size: 18px;
+  line-height: 2;
+}
+
+.article-body h2 {
+  margin-top: 60px;
+  font-size: 34px;
+}
+
+.article-body blockquote {
+  margin-top: 45px;
+  margin-bottom: 45px;
+  padding: 18px 30px;
+  background: rgba(240, 226, 219, .45);
+  font-size: 23px;
+}
+
+.author-card {
+  background: #f0e8df;
+}
+
+/* 13. WORLD PAGES */
+
+.world-hero-content h1 {
+  letter-spacing: -3.5px;
+}
+
+.world-articles-section {
+  padding-top: 90px;
+  padding-bottom: 105px;
+}
+
+.world-article-grid .journal-card-content {
+  padding: 22px;
+}
+
+/* 14. INTERACTION & ACCESSIBILITY */
+
+::selection {
+  background: #d9b5aa;
+  color: #302c2a;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 4px;
+}
+
+/* 15. TABLET */
+
+@media (max-width: 950px) {
+  .hero-grid {
+    min-height: 530px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(48px, 6.5vw, 68px);
+  }
+
+  .hero-art {
+    height: 420px;
+  }
+
+  .hero-image-main {
+    height: 340px;
+  }
+
+  .world-section {
+    padding-top: 58px;
+    padding-bottom: 55px;
+  }
+
+  .about-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+}
+
+/* 16. MOBILE */
+
+@media (max-width: 650px) {
+  .site-header {
+    position: relative;
+  }
+
+  .hero-grid {
+    padding-top: 38px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(43px, 11.5vw, 62px);
+    letter-spacing: -2.5px;
+  }
+
+  .hero-art {
+    height: 355px;
+  }
+
+  .hero-image-main {
+    height: 285px;
+  }
+
+  .welcome-note {
+    margin-bottom: 65px;
+    padding: 27px 23px;
+  }
+
+  .worlds-intro {
+    padding-bottom: 55px;
+  }
+
+  .world-section {
+    padding-top: 45px;
+    padding-bottom: 43px;
+  }
+
+  .world-heading {
+    padding-top: 30px;
+  }
+
+  .world-heading h2 {
+    font-size: 49px;
+  }
+
+  .world-middle p {
+    font-size: 11px;
+  }
+
+  .journal-section {
+    padding-top: 65px;
+    padding-bottom: 70px;
+  }
+
+  .journal-card-content h3 {
+    font-size: 23px;
+  }
+
+  .thought-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .about-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .about-visual {
+    transform: rotate(-.5deg);
+  }
+
+  .about-content > p:not(.eyebrow):not(.about-signoff) {
+    font-size: 12px;
+  }
+
+  .newsletter-section {
+    padding-top: 72px;
+    padding-bottom: 78px;
+  }
+
+  .article-body {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .article-body h2 {
+    font-size: 28px;
+  }
+
+  .world-articles-section {
+    padding-top: 58px;
+    padding-bottom: 65px;
+  }
+}
+
+/* 17. SMALL MOBILE */
+
+@media (max-width: 370px) {
+  .hero-copy h1 {
+    font-size: 39px;
+  }
+
+  .world-heading h2 {
+    font-size: 43px;
+  }
+
+  .hero-art {
+    height: 320px;
+  }
+}
+
