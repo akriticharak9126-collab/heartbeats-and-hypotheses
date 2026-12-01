@@ -44,49 +44,135 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-kicker">
-        <span>AN INDEPENDENT JOURNAL</span>
-        <span class="kicker-flower" aria-hidden="true">✳</span>
-        <span>MADE OF MANY CURIOSITIES</span>
+
+<section class="hh-cover" aria-labelledby="hero-title">
+
+  <div class="hh-cover__topline">
+    <span>AN INDEPENDENT JOURNAL</span>
+    <span class="hh-cover__asterisk" aria-hidden="true">✳</span>
+    <span>MADE OF MANY CURIOSITIES</span>
+  </div>
+
+  <div class="hh-cover__main">
+
+    <!-- LEFT: EDITORIAL HEADLINE -->
+    <div class="hh-cover__copy">
+
+      <p class="hh-cover__eyebrow">
+        A LITTLE CORNER OF THE INTERNET
+      </p>
+
+      <h1 class="hh-cover__title" id="hero-title">
+        Somewhere<br>
+        between <em>questions</em><br>
+        about the brain<br>
+        and feelings about<br>
+        <em>the rain.</em>
+      </h1>
+
+      <p class="hh-cover__description">
+        A place for curious minds and wandering thoughts.
+        For science that makes us wonder, words that make
+        us feel, and all the little things in between.
+      </p>
+
+      <div class="hh-cover__actions">
+        <a class="hh-cover__button" href="#worlds">
+          Explore the journal <span aria-hidden="true">↗</span>
+        </a>
+
+        <span class="hh-cover__handnote">
+          stay curious. stay human.
+        </span>
       </div>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">A LITTLE CORNER OF THE INTERNET</p>
-          <h1 id="hero-title">A mind full of<br>questions, stories<br>and <em>everything</em><br>in between.</h1>
-          <p class="hero-deck">A place to make sense of science, follow the thoughts that wander, and spend time with words that stay. Different interests, one curious mind.</p>
-          <div class="hero-actions">
-            <a class="hero-cta" href="#worlds">Explore my worlds <span>↗</span></a>
-            <span class="hero-handwritten">Stay a little. Look closer.</span>
-          </div>
-          <div class="hero-signature">
-            <span class="signature-star" aria-hidden="true">✳</span>
-            <span>Science for the curious. Words for the thoughtful. Space for being human.</span>
-          </div>
-        </div>
-
-        <div class="hero-art" aria-label="A collage of nature, books and flowers">
-          <div class="hero-image-main">
-            <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1200&amp;q=85" alt="Deer in a peaceful green forest" fetchpriority="high">
-          </div>
-          <div class="hero-image-small hero-image-books">
-            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=700&amp;q=85" alt="Books and reading notes" loading="lazy">
-          </div>
-          <div class="hero-image-small hero-image-flowers">
-            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700&amp;q=85" alt="Flowers in soft natural light" loading="lazy">
-          </div>
-          <span class="hero-stamp">STAY<br>CURIOUS <b>✳</b></span>
-          <span class="hero-art-note">there is always<br>more to wonder about</span>
-          <span class="hero-image-caption">FIG. 001 — A WORLD OF CURIOSITY</span>
-        </div>
+      <div class="hh-cover__signature">
+        <span aria-hidden="true">✳</span>
+        <span>
+          A mind that questions. A heart that notices.
+        </span>
       </div>
 
-      <div class="hero-footer">
-        <span>SCIENCE · EVERYDAY LIFE · LITERATURE</span>
-        <a href="#worlds">FIND YOUR WAY ↓</a>
+    </div>
+
+
+    <!-- RIGHT: ABSTRACT SCIENTIFIC / CELESTIAL ART -->
+    <div class="hh-cover__art" aria-hidden="true">
+
+      <div class="hh-cover__art-label">
+        <span>FIG. 001</span>
+        <span>AN EXERCISE IN CURIOSITY</span>
       </div>
-    </section>
+
+      <div class="hh-cover__orbit hh-cover__orbit--one"></div>
+      <div class="hh-cover__orbit hh-cover__orbit--two"></div>
+      <div class="hh-cover__orbit hh-cover__orbit--three"></div>
+
+      <div class="hh-cover__sun"></div>
+
+      <div class="hh-cover__shape hh-cover__shape--coral"></div>
+      <div class="hh-cover__shape hh-cover__shape--lilac"></div>
+      <div class="hh-cover__shape hh-cover__shape--blue"></div>
+
+      <div class="hh-cover__core">
+        <svg viewBox="0 0 240 240" role="presentation">
+          <path
+            d="M120 24
+               C145 44 153 64 145 87
+               C169 75 192 89 198 111
+               C205 135 185 150 166 157
+               C183 178 171 203 148 209
+               C128 215 112 196 108 178
+               C92 199 65 194 54 174
+               C42 152 59 133 76 124
+               C54 110 57 82 77 68
+               C94 56 111 66 120 82
+               C127 60 125 42 120 24Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M120 24 C108 80 134 101 120 145
+               M76 124 C105 115 130 132 166 157
+               M77 68 C102 85 104 108 108 178
+               M145 87 C128 112 145 136 148 209"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+            opacity=".55"
+          />
+          <circle cx="120" cy="120" r="5" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <span class="hh-cover__spark hh-cover__spark--one">✳</span>
+      <span class="hh-cover__spark hh-cover__spark--two">✧</span>
+      <span class="hh-cover__spark hh-cover__spark--three">·</span>
+
+      <span class="hh-cover__art-note">
+        between what we know<br>
+        and what we wonder
+      </span>
+
+      <span class="hh-cover__orbit-dot"></span>
+
+    </div>
+
+  </div>
+
+
+  <div class="hh-cover__bottomline">
+    <span>SCIENCE · STORIES · EVERYDAY WONDER</span>
+    <a href="#worlds">
+      FIND YOUR WAY <span aria-hidden="true">↓</span>
+    </a>
+  </div>
+
+</section>
+
 
     <section class="welcome-note" aria-label="A note from Akriti">
       <div class="welcome-label">A NOTE FROM THE EDITOR</div>
