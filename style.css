@@ -3447,3 +3447,196 @@ textarea:focus-visible {
   }
 }
 
+/* =========================================================
+   02. A NOTE BEFORE YOU WANDER
+   ========================================================= */
+
+.hh-note {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(5rem, 10vw, 9rem) clamp(6%, 10vw, 12%);
+  background: #eee8df;
+  color: #302c29;
+  overflow: hidden;
+}
+
+.hh-note::before {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(135, 103, 95, 0.14);
+  border-radius: 50%;
+  right: -170px;
+  top: -150px;
+  pointer-events: none;
+}
+
+.hh-note__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 420px;
+  padding: 8px 0;
+}
+
+.hh-note__number,
+.hh-note__margin {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: #85766d;
+}
+
+.hh-note__flower {
+  font-size: 3rem;
+  color: #b87970;
+  animation: note-flower-turn 24s linear infinite;
+}
+
+.hh-note__vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: #99877c;
+}
+
+.hh-note__main {
+  max-width: 790px;
+}
+
+.hh-note__eyebrow {
+  margin: 0 0 2rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  color: #a16d65;
+}
+
+.hh-note__main h2 {
+  margin: 0 0 2.5rem;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.6rem, 5.3vw, 5rem);
+  line-height: 1.16;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+.hh-note__main h2 em {
+  color: #a96e68;
+  font-weight: 400;
+}
+
+.hh-note__body {
+  max-width: 610px;
+  padding-left: clamp(0px, 5vw, 5rem);
+}
+
+.hh-note__body p {
+  margin: 0 0 1.35rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.95;
+  color: #625a54;
+}
+
+.hh-note__ending {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 2.8rem 0 1.5rem clamp(0px, 5vw, 5rem);
+  font-family: "Caveat", cursive;
+  font-size: 1.45rem;
+  color: #a16d65;
+}
+
+.hh-note__dash {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: #b87970;
+}
+
+.hh-note__signature {
+  margin-left: clamp(0px, 5vw, 5rem);
+  font-family: "Caveat", cursive;
+  font-size: 2.3rem;
+  color: #39302d;
+}
+
+.hh-note__signature span {
+  color: #b87970;
+  font-size: 1.4rem;
+}
+
+.hh-note__margin {
+  position: absolute;
+  right: 5%;
+  bottom: 2rem;
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Gentle entrance */
+
+@keyframes note-flower-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .hh-note {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 5rem 8% 6rem;
+  }
+
+  .hh-note__side {
+    min-height: auto;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hh-note__flower {
+    font-size: 2rem;
+  }
+
+  .hh-note__vertical {
+    display: none;
+  }
+
+  .hh-note__main h2 {
+    font-size: clamp(2.4rem, 10vw, 3.6rem);
+  }
+
+  .hh-note__body {
+    padding-left: 0;
+  }
+
+  .hh-note__ending,
+  .hh-note__signature {
+    margin-left: 0;
+  }
+
+  .hh-note__margin {
+    right: 8%;
+    bottom: 1.5rem;
+    font-size: 0.52rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-note__flower {
+    animation: none;
+  }
+}
+
