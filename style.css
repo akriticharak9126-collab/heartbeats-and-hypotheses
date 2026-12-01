@@ -3934,3 +3934,199 @@ textarea:focus-visible {
   }
 }
 
+/* =========================================================
+   05. THE SCIENTIFIC JOURNAL
+   ========================================================= */
+
+.hh-science {
+  padding: 5rem 9%;
+  background: #f0ecf4;
+  color: #302c35;
+}
+
+.hh-science__header,
+.hh-science__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: #81758c;
+}
+
+.hh-science__header {
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid #d7cedf;
+}
+
+.hh-science__intro {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: end;
+  padding: 4rem 0;
+}
+
+.hh-science__eyebrow {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  color: #88749f;
+}
+
+.hh-science__intro h2 {
+  margin: 1rem 0 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  line-height: 0.98;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+.hh-science__intro h2 em {
+  color: #88749f;
+  font-weight: 400;
+}
+
+.hh-science__description {
+  max-width: 390px;
+  margin: 0 0 0.4rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: #706879;
+}
+
+.hh-science__feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 370px;
+  background: #e2dce9;
+}
+
+.hh-science__illustration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, #d0c3dd 0, #d0c3dd 23%, transparent 24%);
+}
+
+.hh-science__illustration::before,
+.hh-science__illustration::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(105, 83, 128, 0.35);
+  border-radius: 50%;
+}
+
+.hh-science__illustration::after {
+  transform: scaleX(0.45) rotate(45deg);
+}
+
+.hh-science__illustration-symbol {
+  font-family: "Playfair Display", serif;
+  font-size: 8rem;
+  color: #79648f;
+  z-index: 1;
+}
+
+.hh-science__illustration-note,
+.hh-science__illustration-number {
+  position: absolute;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  color: #786a86;
+}
+
+.hh-science__illustration-note {
+  bottom: 1.5rem;
+}
+
+.hh-science__illustration-number {
+  top: 1.5rem;
+  right: 1.5rem;
+}
+
+.hh-science__feature-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.hh-science__feature-content h3 {
+  margin: 0.8rem 0 1rem;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.hh-science__feature-content > p:not(.hh-science__eyebrow) {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: #716879;
+}
+
+.hh-science__link {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #88749f;
+  color: #665478;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+
+.hh-science__link:hover {
+  color: #a16d65;
+}
+
+.hh-science__footer {
+  padding-top: 1.2rem;
+  margin-top: 2rem;
+  border-top: 1px solid #d7cedf;
+}
+
+@media (max-width: 700px) {
+  .hh-science {
+    padding: 4rem 7%;
+  }
+
+  .hh-science__intro,
+  .hh-science__feature {
+    grid-template-columns: 1fr;
+  }
+
+  .hh-science__intro {
+    gap: 1.5rem;
+    padding: 3rem 0;
+  }
+
+  .hh-science__feature-content {
+    padding: 2rem;
+  }
+
+  .hh-science__illustration {
+    min-height: 260px;
+  }
+
+  .hh-science__header,
+  .hh-science__footer {
+    flex-direction: column;
+    line-height: 1.7;
+  }
+}
+
