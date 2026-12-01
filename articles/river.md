@@ -3,6 +3,7 @@ title: River
 category: The Literary Room
 author: Akriti Charak
 date: 2026-12-01T19:56:00.000+05:30
+image: /images/uploads/27946.jpg
 description: A poem about a river that can't stop leaving. Everyone calls her
   free, but underneath the shine she's exhausted. She longs to stay somewhere
   long enough to be known, yet she's terrified of who she'd be if she ever
