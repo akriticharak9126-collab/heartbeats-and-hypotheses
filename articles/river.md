@@ -10,11 +10,11 @@ description: A poem about a river that can't stop leaving. Everyone calls her
   stopped moving. It's about restlessness, loneliness hidden behind beauty, and
   the fear of belonging.
 ---
+*Photo via Pexels (://pexels.com)*
+
 She had this awful habit
 
 of leaving right before she belonged anywhere.
-
-
 
 The valley opened itself up for her,
 
@@ -24,15 +24,11 @@ and she still just passed through,
 
 eyes wet, smiling like the smile wasn't hers.
 
-
-
 People called her free.
 
 That's what people do
 
 with things they can't keep.
-
-
 
 But if anyone had really listened
 
@@ -41,8 +37,6 @@ they'd have heard how tired she was,
 the way it dragged under the current
 
 like church bells someone had drowned.
-
-
 
 And she wanted to stay. God, she wanted to.
 
@@ -62,15 +56,11 @@ to every bank like a stranger
 
 with her bags still packed.
 
-
-
 But that's the thing about rivers.
 
 They touch everything
 
 and get to keep none of it.
-
-
 
 Some evenings she'd slow down near a village,
 
@@ -84,15 +74,11 @@ sitting there like staying put
 
 was the easiest thing in the world.
 
-
-
 And something in her would crack a little.
 
 She could hold a whole town in her reflection
 
 and still not live there.
-
-
 
 The willows loved her, stupidly.
 
@@ -103,8 +89,6 @@ trailing their fingers through her hair,
 trying to tell her
 
 roots aren't the same as dying.
-
-
 
 Some nights she nearly believed them.
 
@@ -118,8 +102,6 @@ when even the stars held still
 
 long enough to breathe.
 
-
-
 Then morning would come,
 
 the way it always does, not caring,
@@ -127,8 +109,6 @@ the way it always does, not caring,
 already facing forward,
 
 and the panic would come right back.
-
-
 
 What if she stayed?
 
@@ -148,8 +128,6 @@ Moving was the only way
 
 she knew she was still alive.
 
-
-
 So she left. Again.
 
 Past kids throwing pebbles at her.
@@ -162,21 +140,15 @@ Past churches with bells
 
 that sounded way too much like promises.
 
-
-
 And the whole time
 
 she kept being beautiful for everyone.
-
-
 
 Silver at noon.
 
 Gold around dusk.
 
 Something holy in winter.
-
-
 
 Nobody notices how lonely a thing is
 
@@ -187,8 +159,6 @@ Nobody asks a river
 if she's tired.
 
 She was, though.
-
-
 
 Tired of showing up everywhere
 
@@ -201,8 +171,6 @@ and never once being kept.
 Tired of acting like the sea was where she was going
 
 and not just a slow way to end.
-
-
 
 Because under all that grace,
 
