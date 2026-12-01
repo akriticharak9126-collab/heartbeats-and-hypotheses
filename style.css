@@ -2735,3 +2735,11 @@ textarea:focus-visible {
     grid-template-columns: 90px 1fr;
   }
 }
+
+.closing-quote {
+  color: #d5aaa2;
+  font-family: "Playfair Display", serif;
+  font-style: normal;
+  margin-left: 2px;
+}
+
