@@ -5,32 +5,65 @@ backend:
   branch: main
 
 site_url: https://heartbeats-and-hypotheses-trfy-38eshvmx3.vercel.app
+
 media_folder: images/uploads
 public_folder: /images/uploads
 
 collections:
   - name: articles
     label: Articles
+    label_singular: Article
     folder: articles
     create: true
     slug: "{{slug}}"
     extension: md
     format: frontmatter
+
     fields:
-      - { label: Title, name: title, widget: string }
+      - label: Title
+        name: title
+        widget: string
 
-      - { label: Subtitle, name: subtitle, widget: string, required: false }
+      - label: Subtitle
+        name: subtitle
+        widget: string
+        required: false
 
-      - { label: Category, name: category, widget: select, options: ["Marine Biology", "Neuroscience", "Genetics", "Ecology", "General Science"], default: "General Science" }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - label: The In-Between
+            value: The In-Between
+          - label: The Literary Room
+            value: The Literary Room
+          - label: The Scientific Mind
+            value: The Scientific Mind
+        default: The Scientific Mind
 
-      - { label: Author, name: author, widget: string, default: "Akriti Charak" }
+      - label: Author
+        name: author
+        widget: string
+        default: Akriti Charak
 
-      - { label: Date, name: date, widget: datetime }
+      - label: Date
+        name: date
+        widget: datetime
 
-      - { label: Cover Image, name: image, widget: image, required: false }
+      - label: Cover Image
+        name: image
+        widget: image
+        required: false
 
-      - { label: Description, name: description, widget: text }
+      - label: Description
+        name: description
+        widget: text
 
-      - { label: References, name: references, widget: list, required: false }
+      - label: References
+        name: references
+        widget: list
+        required: false
 
-      - { label: Body, name: body, widget: markdown }
+      - label: Body
+        name: body
+        widget: markdown
