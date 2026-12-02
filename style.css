@@ -3599,3 +3599,559 @@ button {
     font-size: 8px;
   }
 }
+
+/* =========================================================
+   SECTION 02 — THE EDITORIAL HERO
+   Understanding the brain. Feeling the rain.
+   ========================================================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 25px var(--page-pad) 20px;
+  background: var(--paper);
+}
+
+/* Top editorial label */
+
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 10px 0 24px;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.hero-kicker .kicker-flower {
+  color: var(--coral);
+  font-size: 14px;
+}
+
+/* Main composition */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  align-items: center;
+  gap: clamp(35px, 6vw, 85px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 30px 0 45px;
+}
+
+/* Text side */
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  animation: hero-copy-in 900ms ease both;
+}
+
+.hero-copy .eyebrow {
+  margin-bottom: 23px;
+  color: var(--burgundy);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Main headline */
+
+.hero-copy h1 {
+  max-width: 680px;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(43px, 5.5vw, 76px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -2.7px;
+}
+
+.hero-copy h1 .hero-brain {
+  display: inline;
+  color: var(--forest);
+}
+
+.hero-copy h1 em {
+  display: inline;
+  color: var(--burgundy);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -3px;
+}
+
+/* Supporting paragraph */
+
+.hero-deck {
+  max-width: 445px;
+  margin: 25px 0 0;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* Links */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 23px;
+  margin-top: 30px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 17px;
+  padding: 13px 19px;
+  background: var(--forest);
+  color: #fffaf2;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  transition: background 250ms ease, transform 250ms ease;
+}
+
+.hero-cta:hover {
+  background: var(--burgundy);
+  transform: translateY(-3px);
+}
+
+.hero-cta span {
+  font-size: 15px;
+}
+
+.hero-secondary {
+  position: relative;
+  padding-bottom: 4px;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.hero-secondary::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--burgundy);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms ease;
+}
+
+.hero-secondary:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Small signature */
+
+.hero-signature {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 410px;
+  margin-top: 45px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.signature-star {
+  flex-shrink: 0;
+  color: var(--coral);
+  font-size: 14px;
+}
+
+/* Image collage */
+
+.hero-art {
+  position: relative;
+  min-height: 490px;
+  animation: hero-art-in 1100ms ease both;
+}
+
+.hero-image-main {
+  position: absolute;
+  top: 25px;
+  right: 8%;
+  width: 75%;
+  height: 370px;
+  overflow: hidden;
+  background: #d9d7c9;
+  border-radius: 48% 48% 4px 4px;
+}
+
+.hero-image-main img,
+.hero-image-small img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms ease;
+}
+
+.hero-image-main img {
+  filter: saturate(0.78);
+}
+
+.hero-art:hover .hero-image-main img {
+  transform: scale(1.035);
+}
+
+/* Smaller photographs */
+
+.hero-image-small {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  border: 7px solid var(--paper);
+  box-shadow: 0 12px 35px rgba(44, 35, 27, 0.12);
+}
+
+.hero-image-books {
+  top: 0;
+  left: 0;
+  width: 36%;
+  height: 155px;
+  transform: rotate(-5deg);
+}
+
+.hero-image-flowers {
+  right: 0;
+  bottom: 70px;
+  width: 38%;
+  height: 165px;
+  transform: rotate(4deg);
+}
+
+/* Science field note */
+
+.hero-science-note {
+  position: absolute;
+  z-index: 3;
+  left: 1%;
+  bottom: 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 185px;
+  padding: 17px 16px;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  box-shadow: 0 9px 30px rgba(44, 35, 27, 0.08);
+  transform: rotate(-3deg);
+}
+
+.science-note-label {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.science-note-title {
+  color: var(--forest);
+  font-family: var(--serif);
+  font-size: 19px;
+  font-style: italic;
+}
+
+.science-note-detail {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+
+.science-note-symbol {
+  position: absolute;
+  right: 13px;
+  bottom: 9px;
+  color: var(--coral);
+  font-family: var(--serif);
+  font-size: 27px;
+}
+
+/* Collage typography */
+
+.hero-stamp {
+  position: absolute;
+  z-index: 4;
+  top: 45%;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 85px;
+  height: 85px;
+  border: 1px solid var(--burgundy);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--burgundy);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  text-align: center;
+  transform: rotate(10deg);
+}
+
+.hero-stamp b {
+  color: var(--coral);
+  font-size: 14px;
+}
+
+.hero-art-note {
+  position: absolute;
+  top: 7px;
+  right: 3%;
+  color: var(--burgundy);
+  font-family: var(--hand, cursive);
+  font-size: 17px;
+  line-height: 1.15;
+  transform: rotate(5deg);
+}
+
+.hero-image-caption {
+  position: absolute;
+  right: 9%;
+  bottom: 25px;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 7px;
+  letter-spacing: 1.5px;
+}
+
+/* Bottom editorial footer */
+
+.hero-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.hero-footer a {
+  color: var(--burgundy);
+  transition: letter-spacing 200ms ease;
+}
+
+.hero-footer a:hover {
+  letter-spacing: 2.5px;
+}
+
+/* Gentle entrance animations */
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-art-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+  .hero-grid {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 30px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(42px, 6vw, 60px);
+  }
+
+  .hero-art {
+    min-height: 410px;
+  }
+
+  .hero-image-main {
+    height: 320px;
+  }
+
+  .hero-image-small {
+    height: 125px;
+  }
+
+  .hero-science-note {
+    bottom: 40px;
+    width: 160px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .hero {
+    padding-top: 18px;
+  }
+
+  .hero-kicker {
+    gap: 9px;
+    padding: 7px 0 15px;
+    font-size: 6px;
+    letter-spacing: 1.2px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 22px 0 25px;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+  }
+
+  .hero-copy .eyebrow {
+    margin-bottom: 17px;
+    font-size: 8px;
+  }
+
+  .hero-copy h1 {
+    max-width: 520px;
+    font-size: clamp(43px, 10.5vw, 61px);
+    line-height: 1.13;
+    letter-spacing: -1.8px;
+  }
+
+  .hero-copy h1 em {
+    letter-spacing: -2px;
+  }
+
+  .hero-deck {
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    gap: 18px;
+    margin-top: 23px;
+  }
+
+  .hero-signature {
+    margin-top: 25px;
+    font-size: 8px;
+  }
+
+  .hero-art {
+    min-height: 390px;
+    margin-top: 10px;
+  }
+
+  .hero-image-main {
+    top: 25px;
+    right: 7%;
+    width: 76%;
+    height: 290px;
+  }
+
+  .hero-image-books {
+    width: 34%;
+    height: 115px;
+  }
+
+  .hero-image-flowers {
+    right: 0;
+    bottom: 45px;
+    width: 37%;
+    height: 120px;
+  }
+
+  .hero-science-note {
+    left: 0;
+    bottom: 38px;
+    width: 145px;
+    padding: 13px;
+  }
+
+  .science-note-title {
+    font-size: 16px;
+  }
+
+  .hero-stamp {
+    top: 43%;
+    width: 70px;
+    height: 70px;
+    font-size: 8px;
+  }
+
+  .hero-art-note {
+    top: 0;
+    right: 2%;
+    font-size: 14px;
+  }
+
+  .hero-image-caption {
+    right: 7%;
+    bottom: 13px;
+    font-size: 6px;
+  }
+
+  .hero-footer {
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-art {
+    animation: none;
+  }
+
+  .hero *,
+  .hero *::before,
+  .hero *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
