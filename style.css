@@ -4234,3 +4234,236 @@ button {
     font-size: 7px;
   }
 }
+
+/* =========================================================
+   FINAL HERO — SINGLE IMAGE EDITORIAL LAYOUT
+   Overrides all previous hero designs
+   ========================================================= */
+
+.hero {
+  padding: 25px var(--page-pad) 20px;
+  overflow: hidden;
+}
+
+.hero-kicker {
+  justify-content: center;
+  gap: 15px;
+  padding: 10px 0 20px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(35px, 5vw, 75px);
+
+  width: 100%;
+  max-width: 1280px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 35px 0 45px;
+}
+
+.hero-copy {
+  max-width: 620px;
+  animation: hero-copy-in 800ms ease both;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(43px, 5.3vw, 72px);
+  line-height: 1.12;
+  letter-spacing: -2.8px;
+}
+
+.hero-copy h1 .hero-brain {
+  color: var(--sage-dark);
+}
+
+.hero-copy h1 em {
+  color: var(--burgundy);
+  text-decoration: none;
+}
+
+.hero-deck {
+  max-width: 430px;
+  margin-top: 23px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  gap: 22px;
+  margin-top: 27px;
+}
+
+.hero-cta {
+  background: var(--sage-dark);
+}
+
+.hero-cta:hover {
+  background: var(--burgundy);
+}
+
+.hero-secondary {
+  font-size: 10px;
+}
+
+.hero-signature {
+  max-width: 410px;
+  margin-top: 35px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+/* One photograph only */
+
+.hero-art {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  min-height: 0;
+  height: auto;
+  margin: 0 0 0 auto;
+  animation: hero-art-in 1000ms ease both;
+}
+
+.hero-image-main {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+
+  width: 100%;
+  height: auto;
+  margin: 0;
+  overflow: hidden;
+
+  border: 8px solid #fffaf3;
+  border-radius: 2px;
+  box-shadow: var(--shadow-soft);
+  transform: none;
+}
+
+.hero-image-main img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.88);
+  transition: transform 600ms ease;
+}
+
+.hero-image-main:hover img {
+  transform: scale(1.025);
+}
+
+.hero-image-main figcaption {
+  padding: 11px 2px 2px;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  text-align: right;
+}
+
+/* No leftover collage decorations */
+
+.hero-image-small,
+.hero-stamp,
+.hero-art-note,
+.hero-science-note,
+.hero-image-caption {
+  display: none !important;
+}
+
+.hero-footer {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(40px, 5.8vw, 58px);
+    letter-spacing: -2px;
+  }
+
+  .hero-art {
+    max-width: 440px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .hero {
+    padding-top: 18px;
+  }
+
+  .hero-kicker {
+    gap: 8px;
+    padding-bottom: 13px;
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding: 30px 0 28px;
+  }
+
+  .hero-copy h1 {
+    max-width: 540px;
+    font-size: clamp(43px, 10.5vw, 60px);
+    line-height: 1.13;
+    letter-spacing: -2px;
+  }
+
+  .hero-deck {
+    margin-top: 17px;
+    font-size: 12px;
+  }
+
+  .hero-signature {
+    margin-top: 25px;
+  }
+
+  .hero-art {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero-image-main {
+    border-width: 6px;
+  }
+
+  .hero-image-main img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-image-main figcaption {
+    font-size: 7px;
+  }
+
+  .hero-footer {
+    font-size: 6px;
+    letter-spacing: 0.7px;
+  }
+}
+
+@media (max-width: 370px) {
+  .hero-copy h1 {
+    font-size: 39px;
+  }
+}
