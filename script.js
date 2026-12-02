@@ -1,239 +1,89 @@
-
-/* =========================================================
-   HEARTBEATS & HYPOTHESES
-   Interactive features
-   ========================================================= */
-
+/* HEARTBEATS & HYPOTHESES — interaction layer */
 document.addEventListener("DOMContentLoaded", () => {
+  const year = document.querySelector("#current-year");
+  if (year) year.textContent = new Date().getFullYear();
 
-  console.log("Welcome to Heartbeats & Hypotheses!");
-
-  /* -------------------------------------------------------
-     01. CURRENT YEAR
-  ------------------------------------------------------- */
-
-  const yearElement = document.querySelector("#current-year");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-
-
-  /* -------------------------------------------------------
-     02. READING PROGRESS INDICATOR
-  ------------------------------------------------------- */
-
-  const progressBar = document.createElement("div");
-
-  progressBar.setAttribute("aria-hidden", "true");
-  progressBar.className = "reading-progress";
-
-  Object.assign(progressBar.style, {
-    position: "fixed",
-    top: "0",
-    left: "0",
-    height: "3px",
-    width: "0%",
-    background: "#ef806f",
-    zIndex: "9999",
-    transition: "width 0.1s linear",
-    pointerEvents: "none"
-  });
-
-  document.body.appendChild(progressBar);
-
+  const progress = document.querySelector(".reading-progress");
   let ticking = false;
-
-  function updateReadingProgress() {
-    if (ticking) return;
-
+  const updateProgress = () => {
+    if (!progress || ticking) return;
     ticking = true;
-
     requestAnimationFrame(() => {
-
-      const documentHeight =
-        document.documentElement.scrollHeight;
-
-      const windowHeight = window.innerHeight;
-
-      const scrollable = documentHeight - windowHeight;
-
-      const scrollPosition =
-        window.scrollY || window.pageYOffset;
-
-      const progress = scrollable > 0
-        ? Math.min(100, Math.max(0,
-            (scrollPosition / scrollable) * 100
-          ))
-        : 0;
-
-      progressBar.style.width = `${progress}%`;
-
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const amount = total > 0 ? (window.scrollY / total) * 100 : 0;
+      progress.style.width = `${Math.min(100, Math.max(0, amount))}%`;
       ticking = false;
     });
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress, { passive: true });
+  updateProgress();
+
+  const menuButton = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#main-nav");
+  if (menuButton && nav) {
+    menuButton.addEventListener("click", () => {
+      const open = menuButton.getAttribute("aria-expanded") !== "true";
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      nav.classList.toggle("is-open", open);
+    });
+    nav.querySelectorAll("a[href^='#']").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+      });
+    });
   }
 
-  window.addEventListener(
-    "scroll",
-    updateReadingProgress,
-    { passive: true }
-  );
-
-  window.addEventListener(
-    "resize",
-    updateReadingProgress,
-    { passive: true }
-  );
-
-  updateReadingProgress();
-
-
-  /* -------------------------------------------------------
-     03. SMOOTH NAVIGATION
-  ------------------------------------------------------- */
-
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("a[href^='#']").forEach(link => {
     link.addEventListener("click", event => {
-
-      const href = link.getAttribute("href");
-
-      if (!href || href === "#") return;
-
-      let target;
-
-      try {
-        target = document.querySelector(href);
-      } catch {
-        return;
-      }
-
+      const selector = link.getAttribute("href");
+      if (!selector || selector === "#") return;
+      const target = document.querySelector(selector);
       if (!target) return;
-
       event.preventDefault();
-
-      target.scrollIntoView({
-        behavior: prefersReducedMotion.matches
-          ? "auto"
-          : "smooth",
-        block: "start"
-      });
-
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", selector);
     });
-
   });
 
-
-  /* -------------------------------------------------------
-     04. NEWSLETTER SUBSCRIPTION
-  ------------------------------------------------------- */
-
-  const newsletterForm =
-    document.querySelector("#newsletter-form");
-
-  const newsletterMessage =
-    document.querySelector("#newsletter-message");
-
-  if (newsletterForm) {
-
-    if (newsletterMessage) {
-      newsletterMessage.setAttribute("role", "status");
-      newsletterMessage.setAttribute("aria-live", "polite");
-    }
-
-    newsletterForm.addEventListener(
-      "submit",
-      async event => {
-
-        event.preventDefault();
-
-        const emailInput =
-          document.querySelector("#subscriber-email");
-
-        const button = newsletterForm.querySelector(
-          'button[type="submit"]'
-        );
-
-        const email = emailInput
-          ? emailInput.value.trim()
-          : "";
-
-        if (!button || !newsletterMessage || !email) {
-          return;
-        }
-
-        if (!emailInput.checkValidity()) {
-          emailInput.reportValidity();
-          return;
-        }
-
-        const originalButtonText = button.textContent;
-
-        button.disabled = true;
-        button.textContent = "Please wait...";
-
-        newsletterMessage.textContent =
-          "Adding your subscription...";
-
-        try {
-
-          const response = await fetch("/api/subscribe", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ email })
-          });
-
-          let result;
-
-          try {
-            result = await response.json();
-          } catch {
-            throw new Error(
-              "We couldn't process that response. Please try again."
-            );
-          }
-
-          if (!response.ok) {
-            throw new Error(
-              result.error || "Subscription failed. Please try again."
-            );
-          }
-
-          newsletterMessage.textContent =
-            result.message ||
-            "You're on the list. Thank you for being here!";
-
-          newsletterForm.reset();
-
-        } catch (error) {
-
-          newsletterMessage.textContent =
-            error.message ||
-            "Something went wrong. Please try again.";
-
-        } finally {
-
-          button.disabled = false;
-          button.textContent = originalButtonText;
-
-        }
-
+  /* Newsletter integration retained: same endpoint and JSON contract. */
+  const form = document.querySelector("#newsletter-form");
+  const message = document.querySelector("#newsletter-message");
+  if (form && message) {
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const emailInput = document.querySelector("#subscriber-email");
+      const button = form.querySelector("button[type='submit']");
+      const email = emailInput ? emailInput.value.trim() : "";
+      if (!emailInput || !button || !email) return;
+      if (!emailInput.checkValidity()) { emailInput.reportValidity(); return; }
+      const original = button.innerHTML;
+      button.disabled = true;
+      button.textContent = "Please wait...";
+      message.textContent = "Adding your subscription...";
+      try {
+        const response = await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+        let result;
+        try { result = await response.json(); }
+        catch { throw new Error("We couldn't process that response. Please try again."); }
+        if (!response.ok) throw new Error(result.error || "Subscription failed. Please try again.");
+        message.textContent = result.message || "You're on the list. Thank you for being here!";
+        form.reset();
+      } catch (error) {
+        message.textContent = error.message || "Something went wrong. Please try again.";
+      } finally {
+        button.disabled = false;
+        button.innerHTML = original;
       }
-    );
-
+    });
   }
-
-
-  /* -------------------------------------------------------
-     05. FINAL INITIALIZATION
-  ------------------------------------------------------- */
-
-  console.log("Your journal is ready to explore.");
-
+  console.log("Heartbeats & Hypotheses is ready to explore.");
 });
