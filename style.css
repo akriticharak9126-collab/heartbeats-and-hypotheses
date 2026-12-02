@@ -4155,3 +4155,82 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================
+   SECTION 02 — SINGLE IMAGE HERO
+   Clean editorial composition
+   ========================================================= */
+
+.hero-art {
+  position: relative;
+  width: 100%;
+  max-width: 530px;
+  margin-left: auto;
+  animation: hero-art-in 1000ms ease both;
+}
+
+.hero-image-main {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #eee9df;
+}
+
+.hero-image-main img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.88);
+  transition: transform 700ms ease;
+}
+
+.hero-image-main:hover img {
+  transform: scale(1.025);
+}
+
+.hero-image-main figcaption {
+  padding-top: 12px;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-align: right;
+}
+
+/* Remove all previous collage elements */
+
+.hero-image-small,
+.hero-stamp,
+.hero-art-note,
+.hero-science-note,
+.hero-image-caption {
+  display: none;
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+  .hero-art {
+    max-width: 440px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .hero-art {
+    max-width: 100%;
+    margin: 12px auto 0;
+  }
+
+  .hero-image-main img {
+    aspect-ratio: 5 / 4;
+  }
+
+  .hero-image-main figcaption {
+    font-size: 7px;
+  }
+}
