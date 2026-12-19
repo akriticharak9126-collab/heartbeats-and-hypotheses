@@ -20,7 +20,7 @@ That girl was me. And I'm going to tell you how she grew up, because the plot tw
 
 # The girl who wanted to hug every living thing
 
-My second obsession was animals. All of them. Dogs, cats, chickens, ducks, if it had a heartbeat (not to mention how i was arguing with my pen just a few seconds before) , I wanted to pet it, to talk with them, to love them! No animal was too small or too ordinary to deserve love. These days. I am particularly obsessed with sharks.sharks. Have you seen those videos of divers swimming among them? OMG! I'Il have money one day and you all know where you'll find me. ;)
+My second obsession was animals. All of them. Dogs, cats, chickens, ducks, if it had a heartbeat (not to mention how i was arguing with my pen just a few seconds before) , I wanted to pet it, to talk with them, to love them! No animal was too small or too ordinary to deserve love. These days. I am particularly obsessed with sharks. Have you seen those videos of divers swimming among them? OMG! I'Il have money one day and you all know where you'll find me. ;)
 
 Then I learned about microbes, and my heart did something unexpected. It felt for them too. Yes, the invisible ones. I know how that sounds, but that's just how I'm built. My empathy never learned where to stop.
 
