@@ -3,7 +3,7 @@ title: The Little Witch Who Walked Into a Real Lab
 category: The In-Between
 author: Akriti Charak
 date: 2026-12-19T18:20:00.000+05:30
-image: /images/uploads/29464.jpg
+image: ""
 description: "Okay so, this one's a bit of a yap. When I was little, I wanted to
   be a witch making potions out of mud and pebbles, and I wanted to pet every
   animal I met. Somewhere along the way, I almost became a doctor, then
